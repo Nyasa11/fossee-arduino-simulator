@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arduino Simulator - FOSSEE OSHW</title>
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Wokwi Elements Library -->
+  <script
+    type="module"
+    src="https://cdn.jsdelivr.net/npm/@wokwi/elements@1.9.1/dist/wokwi-elements.bundle.js">
+  </script>
+</head>
+<body>
+  <h2>Web-Based Arduino Simulator (FOSSEE OSHW Internship 2026)</h2>
+
+  <!-- Control Toolbar -->
+  <div id="toolbar">
+    <button onclick="showCircuit()">Circuit View</button>
+    <button onclick="showCode()">Code View</button>
+    <button onclick="startSim()">▶ Start</button>
+    <button onclick="stopSim()">⏹ Stop</button>
+  </div>
+
+  <!-- Status Bar -->
+  <div id="statusBar">🔴 Simulation Stopped</div>
+
+  <!-- Main Content Area -->
+  <div id="mainContainer">
+    <!-- Component Palette -->
+    <div id="palette">
+      <h3>Components</h3>
+      <div class="component" draggable="true" data-type="arduino" ondragstart="drag(event)">
+        🎛️ Arduino Uno
+      </div>
+      <div class="component" draggable="true" data-type="led" ondragstart="drag(event)">
+        💡 LED
+      </div>
+      <div class="component" draggable="true" data-type="button" ondragstart="drag(event)">
+        🔘 Push Button
+      </div>
+    </div>
+
+    <!-- Circuit Canvas -->
+    <div id="canvas" ondrop="drop(event)" ondragover="allowDrop(event)">
+      <p style="color:#999; text-align:center; margin-top:50px;">
+        Drag components here to build your circuit
+      </p>
+    </div>
+
+    <!-- Code Display -->
+    <div id="codeView" style="display:none;">
+      <h3>Generated Arduino Code</h3>
+      <pre id="codeBox">// Add all components to generate code</pre>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
